@@ -87,10 +87,7 @@ class _EasyInterstitialAdSplashWith2IdState
             _onAdFailedToLoad();
             break;
           case AdEventType.adDismissed:
-            _terminalHandled = true;
-            EasyAds.instance.setFullscreenAdShowing(false);
-            _streamSubscription?.cancel();
-            widget.adDismissed?.call();
+            _completeTerminal(dismissed: true);
             break;
           case AdEventType.adFailedToShow:
             _onAdFailedToShow();
@@ -166,10 +163,14 @@ class _EasyInterstitialAdSplashWith2IdState
     int attempts = 0;
     const int maxAttempts = 120; // 6 seconds max (50ms * 120)
 
-    while (attempts < maxAttempts && mounted && !_adShown) {
+    while (attempts < maxAttempts &&
+        mounted &&
+        !_adShown &&
+        !_terminalHandled) {
       await Future.delayed(const Duration(milliseconds: 50));
       attempts++;
 
+      if (_terminalHandled) break;
       if (_currentAd?.isAdLoaded == true || _currentLoadSucceeded) {
         break;
       }
@@ -200,20 +201,27 @@ class _EasyInterstitialAdSplashWith2IdState
     _showInitiated = false;
   }
 
-  void _onAllAdsFailed() {
+  void _completeTerminal({required bool dismissed}) {
     if (_terminalHandled) return;
     _terminalHandled = true;
     _isLoading = false;
     EasyAds.instance.setFullscreenAdShowing(false);
     _streamSubscription?.cancel();
-    widget.onFailed?.call();
+    closeFullscreenAdRoute(context);
+    final callback = dismissed ? widget.adDismissed : widget.onFailed;
+    if (callback != null) {
+      Future<void>.delayed(Duration.zero, callback);
+    }
   }
+
+  void _onAllAdsFailed() => _completeTerminal(dismissed: false);
 
   Future<void> _showAd() => Future.delayed(
     const Duration(milliseconds: 50),
         () {
+      if (!mounted || _adShown || _terminalHandled) return;
       if (_appLifecycleState == AppLifecycleState.resumed) {
-        if (mounted && _currentAd?.isAdLoaded == true) {
+        if (_currentAd?.isAdLoaded == true) {
           _currentAd?.show();
         }
       } else {
@@ -223,7 +231,7 @@ class _EasyInterstitialAdSplashWith2IdState
   );
 
   void _tryShowOnce() {
-    if (_showInitiated || _adShown) return;
+    if (_showInitiated || _adShown || _terminalHandled) return;
     _showInitiated = true;
     _showAd();
   }
@@ -234,7 +242,10 @@ class _EasyInterstitialAdSplashWith2IdState
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _appLifecycleState = state;
-    if (state == AppLifecycleState.resumed && _adFailedToShow) {
+    if (state == AppLifecycleState.resumed &&
+        _adFailedToShow &&
+        !_terminalHandled &&
+        !_adShown) {
       _adFailedToShow = false;
       _showAd();
     }
@@ -245,11 +256,11 @@ class _EasyInterstitialAdSplashWith2IdState
     int attempts = 0;
     const int maxAttempts = 60; // 3 seconds max (50ms * 60)
 
-    while (attempts < maxAttempts && mounted) {
+    while (attempts < maxAttempts && mounted && !_terminalHandled) {
       await Future.delayed(const Duration(milliseconds: 50));
       attempts++;
 
-      if (_adShown) {
+      if (_adShown || _terminalHandled) {
         break; // showed successfully
       }
       if (_currentLoadFailed) {

@@ -6,6 +6,7 @@ plugins {
     id("com.android.application")
     // START: FlutterFire Configuration
     id("com.google.gms.google-services")
+    id("com.google.firebase.crashlytics")
     // END: FlutterFire Configuration
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
@@ -13,8 +14,8 @@ plugins {
 
 val appBuildCode = "D201_Drama"
 val appDisplayName = "Reeleta: Love Short Drama App"
-val appVersionName = "0.0.2"
-val appVersionCode = 2
+val appVersionName = "0.0.3"
+val appVersionCode = 3
 val formattedDate: String = SimpleDateFormat("ddMMyyyy", Locale.US).format(Date())
 
 fun releaseArtifactName(

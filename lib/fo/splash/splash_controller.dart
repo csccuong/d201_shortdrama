@@ -307,7 +307,10 @@ class SplashController extends ChangeNotifier {
         !AppConstants.isPremiumUser.value &&
         (interSplashEnabled || interSplashHighEnabled);
 
+    var finished = false;
     void finish() {
+      if (finished) return;
+      finished = true;
       if (context.mounted) {
         goNextScreen(context, onFinished: onFinished);
       }
