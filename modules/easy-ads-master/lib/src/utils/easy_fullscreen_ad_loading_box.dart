@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:easy_ads_flutter/easy_ads_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
@@ -38,6 +40,64 @@ void closeFullscreenAdRoute(BuildContext context) {
     }
   } else if (nav.canPop()) {
     nav.pop();
+  }
+}
+
+/// Runs [callback] safely after a fullscreen native ad Activity finishes
+/// returning to Flutter and a frame has rendered on the active surface.
+///
+/// Prevents pushing routes with `NativeAd` PlatformViews or `VideoPlayer`
+/// textures while `MainActivity`'s EGL surface is still torn down.
+void runAfterFullscreenAdDismissed(
+  VoidCallback callback, {
+  Duration maxWait = const Duration(milliseconds: 500),
+}) {
+  final binding = WidgetsBinding.instance;
+  final state = binding.lifecycleState;
+
+  void runAfterNextFrame() {
+    binding.addPostFrameCallback((_) => callback());
+    binding.scheduleFrame();
+  }
+
+  if (state == null || state == AppLifecycleState.resumed) {
+    runAfterNextFrame();
+    return;
+  }
+
+  var completed = false;
+  Timer? safetyTimer;
+  late final _AdDismissResumeObserver observer;
+
+  void finish({required bool waitForFrame}) {
+    if (completed) return;
+    completed = true;
+    safetyTimer?.cancel();
+    binding.removeObserver(observer);
+    if (waitForFrame) {
+      runAfterNextFrame();
+    } else {
+      callback();
+    }
+  }
+
+  observer = _AdDismissResumeObserver(
+    onResumed: () => finish(waitForFrame: true),
+  );
+  binding.addObserver(observer);
+  safetyTimer = Timer(maxWait, () => finish(waitForFrame: false));
+}
+
+class _AdDismissResumeObserver with WidgetsBindingObserver {
+  final VoidCallback onResumed;
+
+  _AdDismissResumeObserver({required this.onResumed});
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      onResumed();
+    }
   }
 }
 

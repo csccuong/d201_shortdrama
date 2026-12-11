@@ -389,6 +389,25 @@ class EasyAds {
     EasyFirebaseService().init(analytics);
   }
 
+  /// Configures Taichi (tROAS) multi-threshold tracking inside `easy_ads_flutter`.
+  ///
+  /// Call this during app initialization before loading ads.
+  void configureTaichi({
+    List<TaichiThreshold>? thresholds,
+    int Function()? thresholdTypeProvider,
+    Map<String, String>? adjustEventTokens,
+    bool includeRevenueInAdjustEvent = false,
+    TaichiEventCallback? onTaichiEvent,
+  }) {
+    EasyTaichiService().configure(
+      thresholds: thresholds,
+      thresholdTypeProvider: thresholdTypeProvider,
+      adjustEventTokens: adjustEventTokens,
+      includeRevenueInAdjustEvent: includeRevenueInAdjustEvent,
+      onTaichiEvent: onTaichiEvent,
+    );
+  }
+
   Future<String?> loginGSM({
     required String gsmAppId,
     required bool isProd,

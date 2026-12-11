@@ -157,6 +157,13 @@ class EasyEventController {
       currencyCode,
     );
 
+    unawaited(
+      EasyTaichiService().postTaichiEvent(
+        valueMicros,
+        currencyCode: currencyCode,
+      ),
+    );
+
 
 
     if (valueMicros > 0) {

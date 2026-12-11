@@ -92,7 +92,11 @@ class _EasyInterstitialAdState extends State<EasyInterstitialAd>
     closeFullscreenAdRoute(context);
     final callback = dismissed ? widget.adDismissed : widget.onFailed;
     if (callback != null) {
-      Future<void>.delayed(Duration.zero, callback);
+      if (dismissed) {
+        runAfterFullscreenAdDismissed(callback);
+      } else {
+        Future<void>.delayed(Duration.zero, callback);
+      }
     }
   }
 

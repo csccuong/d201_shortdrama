@@ -40,6 +40,8 @@ class FirebaseRemoteConfigService {
   static const String time_delay_close_premium = 'time_delay_close_premium';
   static const String show_activity_iap = 'show_activity_iap';
   static const String show_ad_inspector = 'show_ad_inspector';
+  static const String show_taichi_debug = 'show_taichi_debug';
+  static const String taichi_threshold_type = 'taichi_threshold_type';
 
   static const Duration fetchTimeout = Duration(seconds: 3);
   static const Duration minimumFetchInterval = Duration(seconds: 60);
@@ -47,6 +49,7 @@ class FirebaseRemoteConfigService {
   static const Map<String, Object> _defaults = {
     show_activity_iap: true,
     show_ad_inspector: false,
+    show_taichi_debug: false,
     banner_splash: true,
     native_banner: true,
     inter_splash_high: true,
@@ -71,6 +74,7 @@ class FirebaseRemoteConfigService {
     interval_inter_ad: 30,
     capping_time_pip: 30,
     time_delay_close_premium: 3,
+    taichi_threshold_type: 2, // 0 = off, 1 = high threshold, 2 = low threshold
   };
 
   /// Exposes ad & UI Remote Config defaults so other startup loaders can merge
@@ -180,6 +184,8 @@ class FirebaseRemoteConfigService {
   static bool get rewardAllEnabled => getBoolConfigByKey(reward_all);
   static bool get appOpenResumeEnabled => getBoolConfigByKey(appopen_resume);
   static bool get showAdInspector => getBoolConfigByKey(show_ad_inspector);
+  static bool get showTaichiDebug => getBoolConfigByKey(show_taichi_debug);
+  static int get taichiThresholdType => getIntConfigByKey(taichi_threshold_type);
 
   /// Placement predicate passed into [EasyAds.adEnabledChecker] so any
   /// Remote-Config-disabled inter, reward, or app-open placement fails fast without

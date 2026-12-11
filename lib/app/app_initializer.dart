@@ -16,6 +16,7 @@ import '../services/ads_service.dart';
 import '../services/attribution_helper.dart';
 import '../services/firebase_remote_config_service.dart';
 import '../services/shared_preference_service.dart';
+import '../services/taichi_adjust_tracker.dart';
 
 class AppInitializer {
   AppInitializer._();
@@ -113,6 +114,11 @@ class AppInitializer {
       if (analytics != null) {
         await EasyAds.instance.initFirebaseAnalytics(analytics);
       }
+      EasyAds.instance.configureTaichi(
+        thresholdTypeProvider: () =>
+            FirebaseRemoteConfigService.taichiThresholdType,
+        onTaichiEvent: TaichiAdjustTracker.trackTaichiEvent,
+      );
       EasyAds.adIdResolver = (adId) => adId.getId;
       EasyAds.adEnabledChecker =
           (adUnitType, adIdName, adId) =>

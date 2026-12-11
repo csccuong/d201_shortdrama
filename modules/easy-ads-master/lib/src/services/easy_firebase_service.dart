@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_core/firebase_core.dart';
 
 import '../../easy_ads_flutter.dart';
 
@@ -35,5 +36,27 @@ class EasyFirebaseService {
         'currency': currencyCode,
       },
     );
+  }
+
+  Future<void> logTaichiEvent({
+    required String eventName,
+    required int valueMicros,
+    String currency = 'USD',
+  }) async {
+    final analytics = _analytics ??
+        (Firebase.apps.isNotEmpty ? FirebaseAnalytics.instance : null);
+    if (analytics == null) {
+      return;
+    }
+
+    try {
+      await analytics.logEvent(
+        name: eventName,
+        parameters: {
+          'value': valueMicros / 1000000.0,
+          'currency': currency,
+        },
+      );
+    } catch (_) {}
   }
 }

@@ -62,7 +62,10 @@ class _EasyRewardAdState extends State<EasyRewardAd>
     }
     closeFullscreenAdRoute(context);
     if (dismissed) {
-      widget.adDismissed?.call();
+      final callback = widget.adDismissed;
+      if (callback != null) {
+        runAfterFullscreenAdDismissed(callback);
+      }
     } else {
       widget.onFailed?.call();
     }

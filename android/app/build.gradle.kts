@@ -14,8 +14,8 @@ plugins {
 
 val appBuildCode = "D201_Drama"
 val appDisplayName = "Reeleta: Love Short Drama App"
-val appVersionName = "0.0.3"
-val appVersionCode = 3
+val appVersionName = "0.0.4"
+val appVersionCode = 4
 val formattedDate: String = SimpleDateFormat("ddMMyyyy", Locale.US).format(Date())
 
 fun releaseArtifactName(

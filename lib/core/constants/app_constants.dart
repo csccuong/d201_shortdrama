@@ -45,6 +45,17 @@ class AppConstants {
   static const String gsmAppId = '6b03ae0508275c05772ebea7';
   static const String adjustToken = '76iwu2acxta8';
   static const String adjustIapToken = 'xx294t';
+  static const Map<String, String> adjustTaichiEventTokens = {
+    'taichi_0015': 'cwyxeh',
+    'taichi_002': 'idxo5w',
+    'taichi_003': 'mea88f',
+    'taichi_004': 'z4xgev',
+    'taichi_005': 'ydk17g',
+    'taichi_007': 'sh2xzk',
+    'taichi_01': '4y86yr',
+    'taichi_013': '9ae7r4',
+    'taichi_015': '5s098l',
+  };
   static const String privacyPolicyUrl = 'https://dramota.com/privacy';
   static const String termsOfServiceUrl = 'https://dramota.com/terms';
 

@@ -18,4 +18,5 @@ export 'package:easy_ads_flutter/src/utils/easy_interstitial_ad.dart';
 export 'package:easy_ads_flutter/src/utils/easy_reward_ad.dart';
 export 'package:easy_ads_flutter/src/utils/i_ad_id_manager.dart';
 export 'package:easy_ads_flutter/helper/adjust_helper.dart';
+export 'package:easy_ads_flutter/src/services/easy_taichi_service.dart';
 export 'package:google_mobile_ads/google_mobile_ads.dart';

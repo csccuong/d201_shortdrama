@@ -20,6 +20,7 @@ import '../../services/api/app_api_service.dart';
 import '../../services/firebase_remote_config_service.dart';
 import '../../widgets/bottom_native_all_ad.dart';
 import '../../widgets/drama_network_image.dart';
+import '../../widgets/taichi_debug_sheet.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -508,6 +509,16 @@ class ProfileScreen extends ConsumerWidget {
                       iconColor: AppColors.gold,
                       title: 'Ad Inspector',
                       onTap: () => _openAdInspector(context),
+                    ),
+                  ],
+                  if (FirebaseRemoteConfigService.showTaichiDebug) ...[
+                    SizedBox(height: 12.h),
+                    _ProfileMenuTile(
+                      key: const ValueKey('profile_taichi_debug_tile'),
+                      icon: Icons.bug_report_rounded,
+                      iconColor: AppColors.gold,
+                      title: 'Taichi Debug (tROAS)',
+                      onTap: () => TaichiDebugSheet.show(context),
                     ),
                   ],
                 ],

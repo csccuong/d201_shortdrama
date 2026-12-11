@@ -29,6 +29,11 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- Use Skia backend on Android to avoid Impeller OpenGLES 1.raster SIGSEGV
+             when returning from fullscreen native ads on Mali/older Android GPUs. -->
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableImpeller"
+            android:value="false" />
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-9900730300733887~4463255429" />
