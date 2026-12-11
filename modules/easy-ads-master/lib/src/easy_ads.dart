@@ -40,7 +40,7 @@ class EasyAds {
   EasyAds._easyAds() {
     _eventController.onEvent.listen((event) {
       if (event.adUnitType == AdUnitType.interstitial &&
-          event.type == AdEventType.adShowed) {
+          event.type == AdEventType.adDismissed) {
         recordInterstitialAdShowTime();
       }
     });
